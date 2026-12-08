@@ -75,7 +75,7 @@
   <!-- MAIN CONTAINER -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-6 sm:space-y-8">
 
-    <!-- TOP METRICS GRID (3 CARDS — TRAVELER ASSIGNMENT REMOVED, ZAR ONLY) -->
+    <!-- TOP METRICS GRID (3 CARDS — ZAR ONLY) -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
       <div class="glass-card p-3.5 sm:p-5 rounded-2xl">
         <div class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 sm:mb-2">Airbnb Total</div>
@@ -232,10 +232,28 @@
       },
       visas: [
         {
-          title: "Kenya Electronic Travel Authorization (eTA)",
-          cost: "Online Application",
-          link: "https://www.etakenya.go.ke/",
-          desc: "Apply online 7–10 days before landing in Nairobi."
+          title: "🇿🇦 South African Passport Holders — Visa-Free & eTA Exempt",
+          cost: "FREE (No Visa / No eTA)",
+          link: "https://etakenya.go.ke/",
+          desc: "South African citizens are exempt from both a Kenyan visa and the Electronic Travel Authorisation (eTA) for stays of up to 90 days. No pre-arrival form or fee is required."
+        },
+        {
+          title: "Passport Validity & Border Requirements",
+          cost: "Mandatory at JKIA",
+          link: "#",
+          desc: "South African passport must be valid for at least 6 months beyond your arrival date in Kenya with at least 1–2 blank pages for entry/exit stamps."
+        },
+        {
+          title: "Proof of Return Flight & Nairobi Accommodation",
+          cost: "Carry Printed / Digital Copy",
+          link: "#",
+          desc: "Kenyan Immigration may ask to see your confirmed return/onward flight ticket out of Kenya and your Nairobi Airbnb/hotel booking confirmation at border control."
+        },
+        {
+          title: "Yellow Fever Certificate (Transit & Return to SA)",
+          cost: "Health Requirement",
+          link: "#",
+          desc: "Not required by Kenya when flying directly from South Africa, but mandatory if arriving/transiting from a Yellow Fever endemic country—and required by South African Port Health when returning from Kenya to South Africa (must be taken at least 10 days before travel)."
         }
       ],
       games: [
@@ -285,7 +303,7 @@
       ]
     };
 
-    let activeSubtab = 'airbnb';
+    let activeSubtab = 'visas';
 
     function switchKenyaSubtab(subtab) {
       activeSubtab = subtab;
@@ -340,16 +358,29 @@
         </div>
       `;
 
-      const visasHtml = kenyaInfo.visas.map(v => `
-        <div class="glass-card p-4 rounded-xl border-l-4 border-emerald-400 space-y-1.5">
-          <div class="flex justify-between items-center">
-            <h5 class="text-xs sm:text-sm font-bold text-white">${v.title}</h5>
-            <span class="text-xs font-extrabold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">${v.cost}</span>
+      const visasHtml = `
+        <div class="space-y-4">
+          <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold text-emerald-400 uppercase tracking-wider">🇿🇦 South African Citizen Status</span>
+              <h4 class="text-sm font-bold text-white mt-0.5">Visa-Free &amp; eTA Exempt (Up to 90 Days)</h4>
+            </div>
+            <span class="text-xs font-extrabold text-emerald-400 bg-emerald-500/20 px-3 py-1 rounded-full border border-emerald-500/30 w-fit">R 0.00 • No Pre-Approval Needed</span>
           </div>
-          <p class="text-xs text-slate-300 leading-relaxed">${v.desc}</p>
-          ${v.link !== '#' ? `<a href="${v.link}" target="_blank" class="text-blue-400 hover:text-blue-300 text-[11px] font-semibold inline-flex items-center gap-1 pt-1"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> Apply Official Portal</a>` : ''}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+            ${kenyaInfo.visas.map(v => `
+              <div class="glass-card p-4 rounded-xl border-l-4 border-emerald-400 space-y-1.5">
+                <div class="flex justify-between items-start gap-2">
+                  <h5 class="text-xs sm:text-sm font-bold text-white">${v.title}</h5>
+                  <span class="text-[10px] sm:text-xs font-extrabold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20 whitespace-nowrap">${v.cost}</span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">${v.desc}</p>
+                ${v.link !== '#' ? `<a href="${v.link}" target="_blank" class="text-blue-400 hover:text-blue-300 text-[11px] font-semibold inline-flex items-center gap-1 pt-1"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> View Official Kenya eTA Portal</a>` : ''}
+              </div>
+            `).join('')}
+          </div>
         </div>
-      `).join('');
+      `;
 
       const gamesHtml = kenyaInfo.games.map(item => `
         <div class="glass-card p-4 rounded-xl border-l-4 border-indigo-500 space-y-1">
@@ -382,8 +413,8 @@
         </div>
       `).join('');
 
-      let activeContent = airbnbHtml;
-      if (activeSubtab === 'visas') activeContent = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">${visasHtml}</div>`;
+      let activeContent = visasHtml;
+      if (activeSubtab === 'airbnb') activeContent = airbnbHtml;
       else if (activeSubtab === 'games') activeContent = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">${gamesHtml}</div>`;
       else if (activeSubtab === 'highlights') activeContent = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">${highlightsHtml}</div>`;
       else if (activeSubtab === 'itinerary') activeContent = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">${itineraryHtml}</div>`;
@@ -408,7 +439,7 @@
               <i class="fa-solid fa-house mr-1.5"></i> Airbnb (ZAR 4-Way)
             </button>
             <button onclick="switchKenyaSubtab('visas')" class="px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${activeSubtab === 'visas' ? 'subtab-active' : 'bg-slate-800/60 text-slate-400 hover:text-white'}">
-              <i class="fa-solid fa-passport mr-1.5"></i> 🛂 Visas &amp; Entry
+              <i class="fa-solid fa-passport mr-1.5"></i> 🛂 Visas &amp; Entry (SA Passport)
             </button>
             <button onclick="switchKenyaSubtab('games')" class="px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${activeSubtab === 'games' ? 'subtab-active' : 'bg-slate-800/60 text-slate-400 hover:text-white'}">
               <i class="fa-solid fa-gamepad mr-1.5"></i> Games
