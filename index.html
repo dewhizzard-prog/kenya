@@ -11,7 +11,7 @@
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0f172a; color: #f8fafc; }
     .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
     .glass-card-hover:hover { border-color: rgba(59, 130, 246, 0.4); transform: translateY(-2px); transition: all 0.2s ease; }
-    .subtab-active { background-color: #3b82f6; color: #ffffff; }
+    .subtab-active { background-color: #3b82f6; color: #ffffff; border-color: #60a5fa; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -78,7 +78,7 @@
     <!-- TOP METRICS GRID -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
       <div class="glass-card p-3.5 sm:p-5 rounded-2xl">
-        <div class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 sm:mb-2">Airbnb Total</div>
+        <div class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 sm:mb-2">Accommodation Total</div>
         <div class="text-xl sm:text-3xl font-black text-white">R 7,999.91</div>
         <p class="text-[10px] sm:text-xs text-emerald-400 font-bold mt-1 flex items-center gap-1.5">
           <i class="fa-solid fa-users text-emerald-400 text-[10px]"></i> 4-Way Split: R 1,999.98 / person
@@ -114,9 +114,9 @@
         <p class="text-[11px] sm:text-xs text-slate-400">Click any poster preview to open full-screen or download</p>
       </div>
 
-      <div class="flex overflow-x-auto gap-4 pb-3 no-scrollbar snap-x touch-pan-x">
-        <div class="min-w-[260px] sm:min-w-[300px] bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden snap-start flex-shrink-0 group cursor-pointer" onclick="openPreview('https://lh3.googleusercontent.com/d/1I83gtlxRKGG_qsWWkl4OQ48hKr2uCyZ9=s1000', 'Kenya Getaway Itinerary')">
-          <div class="h-48 sm:h-56 relative overflow-hidden bg-slate-950">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden group cursor-pointer" onclick="openPreview('https://lh3.googleusercontent.com/d/1I83gtlxRKGG_qsWWkl4OQ48hKr2uCyZ9=s1000', 'Kenya Getaway Itinerary')">
+          <div class="h-52 sm:h-60 relative overflow-hidden bg-slate-950">
             <img src="https://lh3.googleusercontent.com/d/1I83gtlxRKGG_qsWWkl4OQ48hKr2uCyZ9=s1000" alt="Kenya Getaway Itinerary" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" crossorigin="anonymous">
             <div class="absolute bottom-2 left-2 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-800 text-[10px] text-rose-400 font-bold">🇰🇪 Kenya Getaway</div>
           </div>
@@ -126,8 +126,8 @@
           </div>
         </div>
 
-        <div class="min-w-[260px] sm:min-w-[300px] bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden snap-start flex-shrink-0 group cursor-pointer" onclick="openPreview('https://lh3.googleusercontent.com/d/1A4-kf7BYndDo29-2Q7LDlXOBi3e8U2GV=s1000', 'Kenya Getaway Side Quest')">
-          <div class="h-48 sm:h-56 relative overflow-hidden bg-slate-950">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden group cursor-pointer" onclick="openPreview('https://lh3.googleusercontent.com/d/1A4-kf7BYndDo29-2Q7LDlXOBi3e8U2GV=s1000', 'Kenya Getaway Side Quest')">
+          <div class="h-52 sm:h-60 relative overflow-hidden bg-slate-950">
             <img src="https://lh3.googleusercontent.com/d/1A4-kf7BYndDo29-2Q7LDlXOBi3e8U2GV=s1000" alt="Kenya Getaway Side Quest" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" crossorigin="anonymous">
             <div class="absolute bottom-2 left-2 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-800 text-[10px] text-rose-400 font-bold">🇰🇪 Kenya Quest</div>
           </div>
@@ -220,7 +220,7 @@
       dates: "Jul 15 – Jul 20 (5 Nights)",
       statusTag: "Jul 15–20, 2027",
       statusClass: "bg-blue-500/20 text-blue-400",
-      airbnb: {
+      accommodation: {
         title: "Luxury RooftopPool&Views 2BR Westlands, Near Sarit",
         url: "https://www.airbnb.com.au/rooms/1682576517304172343?adults=1&s=67&unique_share_id=a5cad524-ad55-414b-b0f5-f3d37dddec7d",
         driveUrl: "https://drive.google.com/file/d/1I83gtlxRKGG_qsWWkl4OQ48hKr2uCyZ9/view?usp=drive_link",
@@ -232,6 +232,21 @@
           {
             label: "Location & Security",
             value: "Located in a secure building with 24/7 security; convenient access to Westlands offices, Sarit & shopping malls, supermarkets, Nairobi CBD, and airport."
+          }
+        ]
+      },
+      flights: {
+        estimate: "R 14,000.00",
+        asOf: "As at Dec 8",
+        searchUrl: "https://tinyurl.com/a6ppccvp",
+        notes: [
+          {
+            label: "Return Flight Estimate",
+            value: "R 14,000.00 return flight estimate per person (as at Dec 8) for Nairobi, Kenya (Jul 15–20, 2027)."
+          },
+          {
+            label: "Pre-Searched Flights",
+            value: "Browse pre-searched flight options and fare availability directly via the pre-searched flights link."
           }
         ]
       },
@@ -252,7 +267,7 @@
           title: "Proof of Return Flight & Nairobi Accommodation",
           cost: "Carry Printed / Digital Copy",
           link: "#",
-          desc: "Kenyan Immigration may ask to see your confirmed return/onward flight ticket out of Kenya and your Nairobi Airbnb/hotel booking confirmation at border control."
+          desc: "Kenyan Immigration may ask to see your confirmed return/onward flight ticket out of Kenya and your Nairobi accommodation booking confirmation at border control."
         },
         {
           title: "Yellow Fever Certificate (Transit & Return to SA)",
@@ -308,7 +323,7 @@
       ]
     };
 
-    let activeSubtab = 'airbnb';
+    let activeSubtab = 'accommodation';
 
     function switchKenyaSubtab(subtab) {
       activeSubtab = subtab;
@@ -316,20 +331,20 @@
     }
 
     function renderKenyaView() {
-      const airbnbHtml = `
+      const accommodationHtml = `
         <div class="glass-card p-4 sm:p-5 rounded-xl space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
             <div>
-              <h4 class="text-sm sm:text-base font-bold text-white">${kenyaInfo.airbnb.title}</h4>
+              <h4 class="text-sm sm:text-base font-bold text-white">${kenyaInfo.accommodation.title}</h4>
               <p class="text-xs text-slate-400 mt-0.5">Westlands, Nairobi, Kenya • Jul 15–20, 2027 (5 Nights) • All Rooms Ensuite</p>
             </div>
-            <a href="${kenyaInfo.airbnb.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-blue-400 hover:text-blue-300 bg-blue-500/10 hover:bg-blue-500/20 px-3.5 py-2 rounded-xl border border-blue-500/20 inline-flex items-center gap-1.5 w-fit transition-all">
-              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Open Airbnb Listing
+            <a href="${kenyaInfo.accommodation.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-blue-400 hover:text-blue-300 bg-blue-500/10 hover:bg-blue-500/20 px-3.5 py-2 rounded-xl border border-blue-500/20 inline-flex items-center gap-1.5 w-fit transition-all">
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> View The Stay
             </a>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-            ${kenyaInfo.airbnb.notes.map(n => `
+            ${kenyaInfo.accommodation.notes.map(n => `
               <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 space-y-1">
                 <span class="text-[10px] font-extrabold text-emerald-400 uppercase tracking-wider">${n.label}</span>
                 <p class="text-xs text-slate-300 leading-relaxed">${n.value}</p>
@@ -339,7 +354,35 @@
 
           <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
             <span class="text-slate-400 font-semibold">Direct Link:</span>
-            <a href="${kenyaInfo.airbnb.url}" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 truncate">${kenyaInfo.airbnb.url}</a>
+            <a href="${kenyaInfo.accommodation.url}" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 truncate">${kenyaInfo.accommodation.url}</a>
+          </div>
+        </div>
+      `;
+
+      const flightsHtml = `
+        <div class="glass-card p-4 sm:p-5 rounded-xl space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
+            <div>
+              <h4 class="text-sm sm:text-base font-bold text-white">Kenya Flights • ${kenyaInfo.flights.estimate} <span class="text-xs font-semibold text-emerald-400">(${kenyaInfo.flights.asOf})</span></h4>
+              <p class="text-xs text-slate-400 mt-0.5">Nairobi, Kenya • Jul 15–20, 2027 • Return flight estimate per person</p>
+            </div>
+            <a href="${kenyaInfo.flights.searchUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-blue-400 hover:text-blue-300 bg-blue-500/10 hover:bg-blue-500/20 px-3.5 py-2 rounded-xl border border-blue-500/20 inline-flex items-center gap-1.5 w-fit transition-all">
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Pre-Searched Flights
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+            ${kenyaInfo.flights.notes.map(n => `
+              <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 space-y-1">
+                <span class="text-[10px] font-extrabold text-amber-400 uppercase tracking-wider">${n.label}</span>
+                <p class="text-xs text-slate-300 leading-relaxed">${n.value}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <span class="text-slate-400 font-semibold">Pre-Searched Flights Link:</span>
+            <a href="${kenyaInfo.flights.searchUrl}" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 truncate">${kenyaInfo.flights.searchUrl}</a>
           </div>
         </div>
       `;
@@ -399,8 +442,9 @@
         </div>
       `).join('');
 
-      let activeContent = airbnbHtml;
-      if (activeSubtab === 'visas') activeContent = visasHtml;
+      let activeContent = accommodationHtml;
+      if (activeSubtab === 'flights') activeContent = flightsHtml;
+      else if (activeSubtab === 'visas') activeContent = visasHtml;
       else if (activeSubtab === 'games') activeContent = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">${gamesHtml}</div>`;
       else if (activeSubtab === 'highlights') activeContent = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">${highlightsHtml}</div>`;
       else if (activeSubtab === 'itinerary') activeContent = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">${itineraryHtml}</div>`;
@@ -419,22 +463,25 @@
             </span>
           </div>
 
-          <!-- SUBTABS SELECTOR -->
-          <div class="flex overflow-x-auto gap-2 border-b border-slate-800 pb-2.5 no-scrollbar touch-pan-x">
-            <button onclick="switchKenyaSubtab('airbnb')" class="px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${activeSubtab === 'airbnb' ? 'subtab-active' : 'bg-slate-800/60 text-slate-400 hover:text-white'}">
-              <i class="fa-solid fa-house mr-1.5"></i> Airbnb Listing
+          <!-- RESPONSIVE SUBTABS SELECTOR (ALL VISIBLE ON MOBILE, NO HORIZONTAL SCROLL) -->
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 border-b border-slate-800 pb-3">
+            <button onclick="switchKenyaSubtab('accommodation')" class="px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1.5 ${activeSubtab === 'accommodation' ? 'subtab-active' : 'bg-slate-800/60 border-slate-700/60 text-slate-300 hover:text-white'}">
+              <i class="fa-solid fa-house"></i> Accommodation
             </button>
-            <button onclick="switchKenyaSubtab('visas')" class="px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${activeSubtab === 'visas' ? 'subtab-active' : 'bg-slate-800/60 text-slate-400 hover:text-white'}">
-              <i class="fa-solid fa-passport mr-1.5"></i> 🛂 Visas &amp; Entry (SA Passport)
+            <button onclick="switchKenyaSubtab('flights')" class="px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1.5 ${activeSubtab === 'flights' ? 'subtab-active' : 'bg-slate-800/60 border-slate-700/60 text-slate-300 hover:text-white'}">
+              <i class="fa-solid fa-plane"></i> Flights
             </button>
-            <button onclick="switchKenyaSubtab('games')" class="px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${activeSubtab === 'games' ? 'subtab-active' : 'bg-slate-800/60 text-slate-400 hover:text-white'}">
-              <i class="fa-solid fa-gamepad mr-1.5"></i> Games
+            <button onclick="switchKenyaSubtab('visas')" class="px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1.5 ${activeSubtab === 'visas' ? 'subtab-active' : 'bg-slate-800/60 border-slate-700/60 text-slate-300 hover:text-white'}">
+              <i class="fa-solid fa-passport"></i> Visas &amp; Entry
             </button>
-            <button onclick="switchKenyaSubtab('highlights')" class="px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${activeSubtab === 'highlights' ? 'subtab-active' : 'bg-slate-800/60 text-slate-400 hover:text-white'}">
-              <i class="fa-solid fa-star mr-1.5"></i> Highlights
+            <button onclick="switchKenyaSubtab('games')" class="px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1.5 ${activeSubtab === 'games' ? 'subtab-active' : 'bg-slate-800/60 border-slate-700/60 text-slate-300 hover:text-white'}">
+              <i class="fa-solid fa-gamepad"></i> Games
             </button>
-            <button onclick="switchKenyaSubtab('itinerary')" class="px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${activeSubtab === 'itinerary' ? 'subtab-active' : 'bg-slate-800/60 text-slate-400 hover:text-white'}">
-              <i class="fa-solid fa-calendar-check mr-1.5"></i> Itinerary
+            <button onclick="switchKenyaSubtab('highlights')" class="px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1.5 ${activeSubtab === 'highlights' ? 'subtab-active' : 'bg-slate-800/60 border-slate-700/60 text-slate-300 hover:text-white'}">
+              <i class="fa-solid fa-star"></i> Highlights
+            </button>
+            <button onclick="switchKenyaSubtab('itinerary')" class="col-span-2 sm:col-span-1 px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1.5 ${activeSubtab === 'itinerary' ? 'subtab-active' : 'bg-slate-800/60 border-slate-700/60 text-slate-300 hover:text-white'}">
+              <i class="fa-solid fa-calendar-check"></i> Itinerary
             </button>
           </div>
 
